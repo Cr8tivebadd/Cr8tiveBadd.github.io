@@ -3,64 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Chaos & Creativity — video editing, streaming, gaming and creative design." />
-  <title>Chaos & Creativity</title>
+  <meta name="theme-color" content="#090611" />
+  <meta name="description" content="Chaos & Creativity by Cr8tiveBadd — video edits, streamer essentials, gaming content and creative design." />
+  <title>Chaos &amp; Creativity | Cr8tiveBadd</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    :root { --pink:#ff2a9d; --cyan:#19ddff; --ink:#090611; --panel:#140b24; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; color:#fff; background:var(--ink); font-family:"Outfit",sans-serif; }
-    body:before { content:""; position:fixed; inset:0; z-index:-2; background:radial-gradient(circle at 20% 10%,#3a1452 0,transparent 28%),radial-gradient(circle at 85% 30%,#082c43 0,transparent 30%),linear-gradient(135deg,#090611,#16091f); }
-    a { color:inherit; text-decoration:none; }
-    .nav { max-width:1180px; height:84px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:0 24px; }
-    .brand { font-family:"Black Han Sans",sans-serif; font-size:24px; text-transform:uppercase; text-shadow:3px 3px 0 var(--pink); }
-    .links { display:flex; gap:28px; font-weight:800; }
-    .links a:hover { color:var(--cyan); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; border:2px solid var(--cyan); border-radius:999px; padding:13px 22px; font-weight:800; box-shadow:5px 5px 0 var(--pink); transition:.2s; }
-    .btn:hover { transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--pink); }
-    .hero { max-width:1180px; min-height:620px; margin:auto; padding:70px 24px 90px; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:36px; }
-    .eyebrow { color:var(--cyan); letter-spacing:.16em; font-weight:800; text-transform:uppercase; }
-    h1 { max-width:700px; margin:14px 0 24px; font-family:"Black Han Sans",sans-serif; font-size:clamp(64px,8vw,112px); line-height:.82; text-transform:uppercase; letter-spacing:-.04em; text-shadow:6px 6px 0 var(--pink),12px 12px 0 #4a163e; }
-    .hero p { max-width:580px; color:#ddd7e8; font-size:20px; line-height:1.55; }
-    .actions { display:flex; gap:18px; margin-top:32px; flex-wrap:wrap; }
-    .primary { background:var(--cyan); color:#090611; }
-    .art { min-height:510px; border:3px solid var(--pink); border-radius:28px; background:linear-gradient(145deg,#26103b,#081c31); box-shadow:12px 12px 0 var(--cyan); display:grid; place-items:center; text-align:center; overflow:hidden; position:relative; }
-    .art:before { content:""; position:absolute; width:280px; height:280px; border:38px solid var(--pink); border-radius:50%; filter:blur(.2px); transform:rotate(-12deg); box-shadow:0 0 40px var(--pink); }
-    .art span { position:relative; z-index:1; font-family:"Black Han Sans"; font-size:44px; line-height:.9; text-shadow:4px 4px 0 var(--pink); transform:rotate(-5deg); }
-    section { padding:90px 24px; }
-    .wrap { max-width:1180px; margin:auto; }
-    h2 { margin:8px 0 42px; font-family:"Black Han Sans",sans-serif; font-size:clamp(42px,6vw,76px); text-transform:uppercase; text-shadow:4px 4px 0 var(--pink); }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-    .card { min-height:250px; border:1px solid #6c376f; background:rgba(20,11,36,.88); border-radius:20px; padding:28px; transition:.2s; }
-    .card:hover { border-color:var(--cyan); transform:translateY(-6px); }
-    .card .num { color:var(--pink); font-family:"Black Han Sans"; font-size:44px; }
-    .card h3 { font-size:26px; margin:30px 0 10px; }
-    .card p { color:#bbb3c8; line-height:1.55; }
-    .work { background:#ff2a9d12; }
-    .work-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .work-card { aspect-ratio:16/10; border-radius:18px; overflow:hidden; background:linear-gradient(135deg,var(--pink),#521d78 55%,var(--cyan)); display:flex; align-items:flex-end; padding:20px; font-weight:800; font-size:22px; }
-    .work-card:nth-child(2) { background:linear-gradient(135deg,#0b6f9a,#e62a94); }
-    .work-card:nth-child(3) { background:linear-gradient(135deg,#8f21b7,#ff8fca); }
-    .cta { text-align:center; border-top:1px solid #4a2552; }
-    .cta h2 { max-width:900px; margin:8px auto 28px; }
-    footer { max-width:1180px; margin:auto; padding:28px 24px 40px; display:flex; justify-content:space-between; color:#9d94aa; }
-    @media(max-width:800px) { .links { display:none; } .hero { grid-template-columns:1fr; padding-top:40px; } .art { min-height:400px; } .cards,.work-grid { grid-template-columns:1fr; } h1 { font-size:66px; } footer { flex-direction:column; gap:12px; } }
+    :root{--pink:#ff16a8;--cyan:#12e5ff;--purple:#8c20ff;--ink:#080611;--paper:#f8f2ff;--muted:#c7bdd2;--line:#382344}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;color:var(--paper);font-family:Outfit,system-ui,sans-serif;background-color:var(--ink);background-image:radial-gradient(ellipse at 10% 12%,#59115d80,transparent 35%),radial-gradient(ellipse at 90% 30%,#064e6870,transparent 34%),linear-gradient(135deg,#080611,#10091b 55%,#080611);overflow-x:hidden}
+    body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+    a{color:inherit;text-decoration:none}
+    .shell{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:10;background:#090611dc;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .wordmark{font:30px Bangers,cursive;letter-spacing:1px;text-shadow:2px 2px 0 var(--pink),-1px -1px 0 var(--cyan)}
+    .wordmark span{color:var(--cyan)}
+    .navlinks{display:flex;align-items:center;gap:27px;color:#e3d9ec;font-weight:700;font-size:14px}
+    .navlinks a:hover{color:var(--cyan)}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 21px;border:2px solid var(--cyan);border-radius:8px;background:var(--cyan);color:#090611;font-weight:900;box-shadow:4px 4px 0 var(--pink);transition:transform .18s,box-shadow .18s}
+    .button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pink)}
+    .button.outline{background:transparent;color:var(--paper);border-color:var(--pink);box-shadow:4px 4px 0 var(--cyan)}
+    .hero{position:relative;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:48px;padding:84px 0 94px;min-height:640px}
+    .tag{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+    .tag:before{content:"";width:26px;height:3px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+    h1,h2,.display{font-family:Bangers,cursive;font-weight:400;text-transform:uppercase;letter-spacing:1px}
+    h1{font-size:clamp(72px,10vw,130px);line-height:.77;margin:23px 0 25px;text-shadow:5px 5px 0 var(--pink),10px 10px 0 #46145b}
+    h1 em{font-style:normal;color:var(--cyan);text-shadow:5px 5px 0 var(--purple)}
+    .hero-copy{max-width:570px;color:#e2d9e8;font-size:18px;line-height:1.7}
+    .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}
+    .handle{display:block;color:#a89bb4;font-size:13px;font-weight:700;margin-top:26px}.handle strong{color:var(--pink)}
+    .poster{position:relative;min-height:485px;padding:27px;border:2px solid #fc1ab6;border-radius:20px;overflow:hidden;background:linear-gradient(150deg,#150b26 0%,#090c1c 58%,#111027 100%);box-shadow:9px 9px 0 var(--cyan),0 0 50px #fa18a534,inset 0 0 60px #7f1bc01c;isolation:isolate}
+    .poster:before,.poster:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px)}
+    .poster:before{width:290px;height:290px;left:-125px;top:60px;background:radial-gradient(circle,#ff16a899 0 4%,transparent 68%);box-shadow:0 0 0 18px #ff16a81c,0 0 0 42px #8c20ff19}
+    .poster:after{width:320px;height:320px;right:-140px;bottom:-80px;background:radial-gradient(circle,#12e5ff99 0 5%,transparent 68%);box-shadow:0 0 0 20px #12e5ff1c,0 0 0 48px #8c20ff18}
+    .poster-top{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+    .crown{font-size:26px;filter:drop-shadow(0 0 8px var(--cyan))}
+    .creator-art{height:285px;display:grid;place-items:center;position:relative}
+    .creator-art .halo{position:absolute;width:220px;height:220px;border-radius:50%;border:2px solid var(--cyan);box-shadow:0 0 18px var(--cyan),inset 0 0 24px #12e5ff55}
+    .creator-art .halo:before,.creator-art .halo:after{content:"";position:absolute;inset:-16px;border:2px solid var(--pink);border-radius:50%;transform:rotate(22deg) scaleX(.72)}
+    .creator-art .halo:after{transform:rotate(-30deg) scaleX(.7);border-color:var(--purple)}
+    .avatar{position:relative;width:176px;height:210px;border-radius:48% 48% 25% 25%;display:grid;place-items:center;background:linear-gradient(150deg,#171020 0 42%,#321334 43% 55%,#0b1425 56%);border:2px solid #ff80d4;box-shadow:0 0 24px #ff16a866;clip-path:polygon(15% 2%,85% 2%,100% 100%,0 100%)}
+    .avatar:before{content:"";position:absolute;width:96px;height:112px;top:35px;border-radius:48% 48% 45% 45%;background:linear-gradient(115deg,#f8a17c,#e77968 70%,#bb4b72);box-shadow:0 -29px 0 7px #17101e,0 -36px 0 17px #1a101f}
+    .avatar:after{content:"✦";position:absolute;top:82px;font-size:42px;color:#110d1b;text-shadow:22px 2px 0 #110d1b}
+    .headphones{position:absolute;top:65px;width:144px;height:105px;border:12px solid var(--pink);border-bottom:0;border-radius:90px 90px 0 0;filter:drop-shadow(0 0 9px var(--pink))}
+    .headphones:before,.headphones:after{content:"";position:absolute;top:58px;width:24px;height:43px;background:var(--cyan);border:3px solid #0a1020;border-radius:8px;box-shadow:0 0 12px var(--cyan)}
+    .headphones:before{left:-15px}.headphones:after{right:-15px}
+    .mic{position:absolute;right:13%;bottom:16px;color:var(--cyan);font-size:44px;transform:rotate(-15deg);text-shadow:0 0 16px var(--cyan)}
+    .controller{position:absolute;left:8%;bottom:28px;font-size:44px;transform:rotate(-17deg);filter:drop-shadow(0 0 10px var(--pink))}
+    .poster-name{font:clamp(42px,5vw,62px) Bangers,cursive;letter-spacing:2px;text-align:center;line-height:.9;color:var(--cyan);text-shadow:3px 3px 0 var(--pink),6px 6px 0 #17101d}
+    .poster-caption{text-align:center;margin-top:10px;font-size:11px;font-weight:900;letter-spacing:.13em;color:#fff;text-transform:uppercase}
+    .poster-caption b{color:var(--pink)}
+    section{padding:90px 0}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}
+    h2{font-size:clamp(48px,7vw,78px);line-height:.9;margin:12px 0 0;text-shadow:3px 3px 0 var(--pink)}
+    .section-note{max-width:350px;color:var(--muted);line-height:1.6;margin:0 0 5px}
+    .services{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .service{position:relative;min-height:230px;padding:28px;border:1px solid #6d3b75;border-radius:14px;background:linear-gradient(145deg,#180e28e8,#0c0a18f0);overflow:hidden;transition:.2s}
+    .service:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:0 12px 35px #0be1ff17}
+    .service.featured{border:2px solid var(--pink);box-shadow:inset 0 0 40px #ff16a811}
+    .service .number{font:34px Bangers,cursive;color:var(--cyan);text-shadow:2px 2px var(--purple)}
+    .service h3{margin:24px 0 9px;font-size:24px}
+    .service p{max-width:520px;margin:0;color:var(--muted);line-height:1.65}
+    .badge{position:absolute;right:18px;top:18px;padding:7px 10px;border:1px solid var(--cyan);border-radius:99px;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+    .pack-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+    .pack-list span{font-size:12px;font-weight:700;color:#f7d9ee;border:1px solid #77406d;border-radius:99px;padding:6px 10px}
+    .work-section{position:relative;background:linear-gradient(90deg,#ff16a80b,#12e5ff0a);border-block:1px solid #ffffff12}
+    .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .work-tile{min-height:220px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border:1px solid #ffffff26;border-radius:14px;overflow:hidden;background:linear-gradient(140deg,#ff16a8,#541a79 60%,#0c2638)}
+    .work-tile:nth-child(2){background:linear-gradient(140deg,#0b98b9,#172245 58%,#ff16a8)}
+    .work-tile:nth-child(3){background:linear-gradient(140deg,#8b25c4,#231432 58%,#12b8cf)}
+    .work-tile small{font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+    .work-tile strong{font-size:23px;line-height:1.1}
+    .work-disclaimer{margin:18px 0 0;color:var(--muted);font-size:13px}
+    .contact{padding:100px 0;text-align:center}
+    .contact h2{max-width:800px;margin:15px auto 22px}
+    .contact p{max-width:600px;margin:0 auto 28px;color:var(--muted);line-height:1.7}
+    footer{border-top:1px solid #ffffff17;padding:23px 0 32px;color:#a99daf;font-size:13px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .social{color:var(--cyan);font-weight:800}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:62px 0 75px;gap:42px}.poster{max-width:580px;width:100%;margin:auto}.navlinks{gap:14px}.navlinks a:not(.button){display:none}.services{grid-template-columns:1fr}.section-heading{align-items:start;flex-direction:column}.work-grid{grid-template-columns:1fr}.work-tile{min-height:170px}}
+    @media(max-width:480px){.shell{width:min(100% - 30px,1160px)}nav{height:68px}.wordmark{font-size:24px}.navlinks .button{min-height:41px;padding:9px 13px;font-size:12px}.hero{padding-top:48px}h1{font-size:76px}.poster{min-height:420px;padding:20px}.creator-art{height:250px}.poster-name{font-size:45px}section{padding:72px 0}.service{padding:23px}.badge{position:static;display:inline-block;margin-top:12px}}
   </style>
 </head>
 <body>
-  <nav class="nav"><a class="brand" href="#top">Chaos &amp; Creativity</a><div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div><a class="btn" href="#contact">Start a project</a></nav>
-  <main id="top">
-    <header class="hero">
-      <div><div class="eyebrow">Video editing • Streaming • Creative design</div><h1>Make it loud.</h1><p>Bold edits, unforgettable content and high-energy visuals for creators, streamers and brands ready to stand out.</p><div class="actions"><a class="btn primary" href="#contact">Book a project</a><a class="btn" href="#work">View work</a></div></div>
-      <div class="art"><span>Chaos meets<br>Creativity</span></div>
+  <div class="topbar"><nav class="shell" aria-label="Main navigation"><a class="wordmark" href="#home">Chaos <span>&amp;</span> Creativity</a><div class="navlinks"><a href="#services">Services</a><a href="#work">The vibe</a><a class="button" href="#contact">Let’s create</a></div></nav></div>
+  <main>
+    <header class="hero shell" id="home">
+      <div class="hero-text"><div class="tag">Cr8tiveBadd presents</div><h1>Make<br>some<br><em>noise.</em></h1><p class="hero-copy">Your ideas, turned all the way up. Video edits, stream visuals, gaming content and creative design with a neon-soaked personality.</p><div class="hero-actions"><a class="button" href="#services">Explore services <span aria-hidden="true">↘</span></a><a class="button outline" href="https://instagram.com/Cr8tiveBadd" target="_blank" rel="noopener noreferrer">Follow the chaos</a></div><span class="handle">CONTENT <strong>•</strong> STREAMING <strong>•</strong> GAMING <strong>•</strong> DESIGN</span></div>
+      <div class="poster" role="img" aria-label="Neon pink and cyan creator-inspired artwork for Chaos and Creativity"><div class="poster-top"><span>Creator energy</span><span class="crown">♛</span></div><div class="creator-art"><div class="halo"></div><div class="avatar"></div><div class="headphones"></div><span class="controller" aria-hidden="true">🎮</span><span class="mic" aria-hidden="true">🎙</span></div><div class="poster-name">Cr8tiveBadd</div><div class="poster-caption">Join the chaos <b>—</b> create your own</div></div>
     </header>
-    <section id="services"><div class="wrap"><div class="eyebrow">What I create</div><h2>Built to get noticed.</h2><div class="cards"><article class="card"><div class="num">01</div><h3>Video Editing</h3><p>High-impact short-form and long-form edits crafted for YouTube, TikTok and Reels.</p></article><article class="card"><div class="num">02</div><h3>Stream Graphics</h3><p>Stream packages, overlays, alerts and branded scenes that make every broadcast yours.</p></article><article class="card"><div class="num">03</div><h3>Creative Design</h3><p>Thumbnails, social assets and visual identity with a bold, electric aesthetic.</p></article></div></div></section>
-    <section class="work" id="work"><div class="wrap"><div class="eyebrow">Selected work</div><h2>Recent chaos.</h2><div class="work-grid"><div class="work-card">Gaming highlight edit</div><div class="work-card">Creator launch package</div><div class="work-card">Short-form social campaign</div></div></div></section>
-    <section class="cta" id="contact"><div class="wrap"><div class="eyebrow">Ready when you are</div><h2>Let’s create something unforgettable.</h2><a class="btn primary" href="mailto:hello@cr8tivebadd.com">hello@cr8tivebadd.com</a></div></section>
+    <section id="services"><div class="shell"><div class="section-heading"><div><div class="tag">What I do</div><h2>Creator services</h2></div><p class="section-note">Creative support for streamers and creators—made to feel like you, only louder.</p></div><div class="services">
+      <article class="service"><span class="number">01</span><h3>Video Editing</h3><p>Engaging edits for gaming videos, highlights, social clips and creator content—paced to keep people watching.</p></article>
+      <article class="service featured"><span class="number">02</span><span class="badge">Creator favorite</span><h3>Streamer Essentials Pack</h3><p>A coordinated starter bundle to give your stream a polished, recognizable look. We’ll shape the details around your brand and setup.</p><div class="pack-list"><span>Stream overlays</span><span>Starting / BRB / Ending screens</span><span>Alerts &amp; panels</span><span>Brand-matched visuals</span></div></article>
+      <article class="service"><span class="number">03</span><h3>Streaming &amp; Gaming Content</h3><p>Turn your live moments into shareable highlights, promos and content that brings your community along.</p></article>
+      <article class="service"><span class="number">04</span><h3>Creative Design</h3><p>Bold thumbnails, social graphics and custom visual touches with the Chaos &amp; Creativity neon vibe.</p></article>
+    </div></div></section>
+    <section class="work-section" id="work"><div class="shell"><div class="section-heading"><div><div class="tag">The visual universe</div><h2>Bright ideas.<br>Big energy.</h2></div><p class="section-note">Inspired by the Cr8tiveBadd look: graffiti lettering, crown details, gaming culture and electric pink-and-cyan color.</p></div><div class="work-grid"><div class="work-tile"><small>01 / Edit</small><strong>Gaming moments,<br>cut for replay.</strong></div><div class="work-tile"><small>02 / Stream</small><strong>Your channel,<br>your signature look.</strong></div><div class="work-tile"><small>03 / Design</small><strong>Scroll-stopping<br>creator graphics.</strong></div></div><p class="work-disclaimer">Visual direction preview—portfolio examples can be added as you share finished projects.</p></div></section>
+    <section class="contact" id="contact"><div class="shell"><div class="tag">Your next idea starts here</div><h2>Let’s make your content impossible to ignore.</h2><p>Have a video, stream or design idea? Send a message on Instagram and tell me what you’re dreaming up.</p><a class="button" href="https://instagram.com/Cr8tiveBadd" target="_blank" rel="noopener noreferrer">Message @Cr8tiveBadd ↗</a></div></section>
   </main>
-  <footer><span>© 2026 Chaos &amp; Creativity</span><span>Follow @Cr8tiveBadd</span></footer>
+  <footer><div class="shell footer-inner"><span>© 2026 Chaos &amp; Creativity · Cr8tiveBadd</span><a class="social" href="https://instagram.com/Cr8tiveBadd" target="_blank" rel="noopener noreferrer">Follow @Cr8tiveBadd ↗</a></div></footer>
 </body>
 </html>
