@@ -31,13 +31,13 @@
       overflow-x: hidden;
     }
     body::before {
-      position: fixed; inset: -10%; z-index: -2; content: ""; pointer-events: none;
+      position: fixed; inset: -10%; z-index: -3; content: ""; pointer-events: none;
       background: radial-gradient(ellipse at 12% 18%, rgba(116,35,190,.22), transparent 34%),
                   radial-gradient(ellipse at 90% 62%, rgba(0,181,255,.13), transparent 30%);
       animation: glow-drift 15s ease-in-out infinite alternate;
     }
     body::after {
-      position: fixed; inset: 0; z-index: -1; content: ""; pointer-events: none;
+      position: fixed; inset: 0; z-index: -2; content: ""; pointer-events: none;
       opacity: .48;
       background:
         radial-gradient(circle at 12% 31%, rgba(255,40,189,.32) 0 1px, transparent 2px),
@@ -48,6 +48,21 @@
       background-size: 290px 310px, 370px 390px, 430px 420px, 510px 470px, 330px 360px;
       animation: sparkle-drift 24s ease-in-out infinite alternate;
     }
+    .ambient-art {
+      position: fixed; inset: 0; z-index: -1; width: 100%; height: 100vh; height: 100dvh;
+      overflow: hidden; pointer-events: none; opacity: .52;
+    }
+    .ambient-art svg { width: 100%; height: 100%; }
+    .ambient-stroke {
+      fill: none; stroke: url(#ambient-gradient); stroke-width: 2.2;
+      stroke-linecap: round; stroke-linejoin: round;
+      filter: drop-shadow(0 0 7px rgba(32,233,255,.35));
+    }
+    .ambient-orbit { fill: none; stroke: rgba(32,233,255,.22); stroke-width: 1.2; stroke-dasharray: 4 9; }
+    .ambient-float { transform-box: fill-box; transform-origin: center; animation: icon-float 7s ease-in-out infinite; }
+    .ambient-float.delay-one { animation-delay: -2s; }
+    .ambient-float.delay-two { animation-delay: -4s; }
+    .ambient-orbit-pulse { transform-box: fill-box; transform-origin: center; animation: orbit-pulse 9s ease-in-out infinite; }
     @keyframes glow-drift {
       0% { transform: translate3d(-1.5%,-1%,0) scale(1); opacity: .78; filter: hue-rotate(-8deg); }
       50% { transform: translate3d(1%,1.5%,0) scale(1.04); opacity: 1; }
@@ -56,6 +71,14 @@
     @keyframes sparkle-drift {
       0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; opacity: .32; transform: translate3d(0,0,0); }
       100% { background-position: 100px -65px, -75px 105px, 70px 95px, -110px -45px, 85px -90px; opacity: .68; transform: translate3d(0,-8px,0); }
+    }
+    @keyframes icon-float {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-17px) rotate(5deg); }
+    }
+    @keyframes orbit-pulse {
+      0%, 100% { opacity: .28; transform: scale(.92) rotate(-8deg); }
+      50% { opacity: .8; transform: scale(1.08) rotate(8deg); }
     }
     a { color: inherit; }
     .wrap { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
@@ -162,6 +185,8 @@
       .contact { padding: 38px 20px; }
       footer { flex-direction: column; }
       .sound-toggle { right: 12px; bottom: 12px; }
+      .ambient-art { opacity: .38; }
+      .ambient-art .mobile-hide { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -169,6 +194,60 @@
   </style>
 </head>
 <body>
+  <div class="ambient-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="ambient-gradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#20e9ff"/>
+          <stop offset=".52" stop-color="#9c4dff"/>
+          <stop offset="1" stop-color="#ff28bd"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(135 205)">
+        <circle class="ambient-orbit ambient-orbit-pulse" r="52"/>
+        <g class="ambient-stroke ambient-float">
+          <path d="M-25 7v-7a25 25 0 0 1 50 0v7"/>
+          <rect x="-31" y="1" width="12" height="24" rx="6"/>
+          <rect x="19" y="1" width="12" height="24" rx="6"/>
+          <path d="M25 25a13 13 0 0 1-13 12h-4"/>
+          <circle cx="5" cy="37" r="3"/>
+        </g>
+        <path class="ambient-stroke mobile-hide" d="m-48-42 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".8"/>
+      </g>
+      <g transform="translate(1295 255)">
+        <ellipse class="ambient-orbit ambient-orbit-pulse" rx="64" ry="38" transform="rotate(-28)"/>
+        <g class="ambient-stroke ambient-float delay-one">
+          <rect x="-13" y="-35" width="26" height="48" rx="13"/>
+          <path d="M-27-7a27 27 0 0 0 54 0M0 20v17M-12 37h24"/>
+          <path d="m19-29 17-11M24-16l19-5" opacity=".7"/>
+        </g>
+        <circle class="ambient-stroke mobile-hide" cx="47" cy="37" r="5"/>
+      </g>
+      <g transform="translate(180 705)">
+        <circle class="ambient-orbit ambient-orbit-pulse" r="59"/>
+        <g class="ambient-stroke ambient-float delay-two">
+          <path d="M-29-18a15 15 0 0 1 14-10h30a15 15 0 0 1 14 10l10 32a9 9 0 0 1-15 9L10 11h-20l-14 12a9 9 0 0 1-15-9z"/>
+          <path d="M-21-9v18M-30 0h18"/>
+          <circle cx="18" cy="-5" r="2"/><circle cx="29" cy="5" r="2"/>
+        </g>
+        <path class="ambient-stroke mobile-hide" d="m-62 45 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".8"/>
+      </g>
+      <g transform="translate(1250 690)" class="mobile-hide">
+        <circle class="ambient-orbit ambient-orbit-pulse" r="59"/>
+        <g class="ambient-stroke ambient-float delay-one">
+          <path d="m0-34 8 24 24 10-24 8L0 33l-8-25-24-8 24-10z"/>
+          <path d="M0-13v26M-13 0h26"/>
+        </g>
+      </g>
+      <g transform="translate(735 135)" class="mobile-hide">
+        <ellipse class="ambient-orbit ambient-orbit-pulse" rx="52" ry="25" transform="rotate(32)"/>
+        <g class="ambient-stroke ambient-float delay-two">
+          <rect x="-25" y="-18" width="50" height="36" rx="8"/>
+          <path d="m-5-9 16 9-16 9z"/>
+        </g>
+      </g>
+    </svg>
+  </div>
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="Cr8tive Badd home"><span class="brand-mark" aria-hidden="true">✦</span><span>Cr8tive <b>Badd</b></span></a>
