@@ -313,7 +313,7 @@
   </main>
   <footer class="wrap"><span>© <span id="year">2026</span> Cr8tive Badd · Made with 💖 and a little chaos.</span><a class="footer-social" href="#home">Back to the top ↑</a></footer>
 
-  <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on optional hip-hop beat"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">Hip-hop beat: off</span></button>
+  <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on optional rap beat"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">Rap beat: off</span></button>
   <script>
     const menuButton = document.querySelector('.menu-button');
     const navLinks = document.querySelector('.nav-links');
@@ -330,7 +330,7 @@
     });
     document.querySelector('#year').textContent = new Date().getFullYear();
 
-    // Original, randomly selected hip-hop groove; it only starts after the visitor opts in.
+    // Original, randomized rap groove; it only starts after the visitor opts in.
     const soundButton = document.querySelector('.sound-toggle');
     const soundLabel = document.querySelector('.sound-label');
     let audioContext = null;
@@ -338,19 +338,12 @@
     let beatStep = 0;
     let masterGain = null;
     let activeGroove = null;
-    let activeHook = null;
-    let delaySend = null;
     let sixteenthMs = 0;
     const grooves = [
       { kick: [0, 3, 6, 8, 11, 14], bass: [31, null, null, 34, null, null, 38, null, 31, null, null, 34, null, null, 38, null], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.2, swing: 0.1 },
       { kick: [0, 5, 8, 10, 14], bass: [31, null, null, null, 38, null, 34, null, 31, null, 38, null, null, null, 34, null], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.12, swing: 0.06 },
       { kick: [0, 3, 7, 8, 11, 13], bass: [31, null, null, 38, null, 34, null, null, 31, null, null, 38, null, 34, null, null], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.24, swing: 0.12 },
       { kick: [0, 6, 8, 11, 14], bass: [31, null, 34, null, null, null, 38, null, 31, null, null, 34, null, null, 38, null], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.16, swing: 0.08 }
-    ];
-    const hooks = [
-      [67, null, 74, null, 77, null, 74, null, 70, null, 67, null, 65, null, 62, null],
-      [67, null, 70, null, 74, null, 77, null, 74, null, 70, null, 62, null, 65, null],
-      [70, null, 74, null, 79, null, 77, null, 74, null, 70, null, 67, null, 74, null]
     ];
     function kick(accent = 1) {
       if (!audioContext) return;
@@ -444,34 +437,35 @@
       source.connect(filter); filter.connect(gain); gain.connect(masterGain);
       source.start();
     }
-    function playHook(note) {
-      if (!audioContext || note === null) return;
-      const now = audioContext.currentTime;
-      const osc = audioContext.createOscillator();
+    function clap() {
+      if (!audioContext) return;
+      const length = 0.11;
+      const buffer = audioContext.createBuffer(1, audioContext.sampleRate * length, audioContext.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const source = audioContext.createBufferSource();
       const filter = audioContext.createBiquadFilter();
       const envelope = audioContext.createGain();
-      osc.type = 'triangle';
-      osc.frequency.value = 440 * Math.pow(2, (note - 69) / 12);
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(2400, now);
-      filter.frequency.exponentialRampToValueAtTime(900, now + 0.24);
-      envelope.gain.setValueAtTime(0.0001, now);
-      envelope.gain.exponentialRampToValueAtTime(0.15, now + 0.008);
-      envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
-      osc.connect(filter);
+      source.buffer = buffer;
+      filter.type = 'bandpass';
+      filter.frequency.value = 2200;
+      envelope.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      envelope.gain.exponentialRampToValueAtTime(0.2, audioContext.currentTime + 0.003);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + length);
+      source.connect(filter);
       filter.connect(envelope);
       envelope.connect(masterGain);
-      envelope.connect(delaySend);
-      osc.start(now);
-      osc.stop(now + 0.28);
+      source.start();
     }
     function playStep() {
       if (activeGroove.kick.includes(beatStep)) kick(beatStep === 0 || beatStep === 8 ? 1 : 0.82);
       if (activeGroove.bass[beatStep] !== null) bass808(activeGroove.bass[beatStep], beatStep === 0 || beatStep === 8 ? 1 : 0.82);
-      if (beatStep === 4 || beatStep === 12) snare();
+      if (beatStep === 4 || beatStep === 12) {
+        snare();
+        clap();
+      }
       if (activeGroove.hats.includes(beatStep)) hat();
       if (beatStep % 2 === 1 && Math.random() < activeGroove.rollChance) hat(0.035);
-      playHook(activeHook[beatStep]);
       beatStep = (beatStep + 1) % 16;
     }
     function scheduleStep() {
@@ -482,8 +476,8 @@
     }
     function setBeat(isOn) {
       soundButton.setAttribute('aria-pressed', String(isOn));
-      soundButton.setAttribute('aria-label', isOn ? 'Turn off optional hip-hop beat' : 'Turn on optional hip-hop beat');
-      soundLabel.textContent = isOn ? 'Hip-hop beat: on' : 'Hip-hop beat: off';
+      soundButton.setAttribute('aria-label', isOn ? 'Turn off optional rap beat' : 'Turn on optional rap beat');
+      soundLabel.textContent = isOn ? 'Rap beat: on' : 'Rap beat: off';
       if (isOn) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
         audioContext.resume();
@@ -497,19 +491,8 @@
         masterGain.gain.value = 1.18;
         masterGain.connect(limiter);
         limiter.connect(audioContext.destination);
-        delaySend = audioContext.createDelay(0.5);
-        const delayFeedback = audioContext.createGain();
-        const delayMix = audioContext.createGain();
-        delaySend.delayTime.value = 0.22;
-        delayFeedback.gain.value = 0.16;
-        delayMix.gain.value = 0.2;
-        delaySend.connect(delayFeedback);
-        delayFeedback.connect(delaySend);
-        delaySend.connect(delayMix);
-        delayMix.connect(limiter);
         activeGroove = grooves[Math.floor(Math.random() * grooves.length)];
-        activeHook = hooks[Math.floor(Math.random() * hooks.length)];
-        const bpm = 88 + Math.floor(Math.random() * 13);
+        const bpm = 92 + Math.floor(Math.random() * 5);
         sixteenthMs = 60000 / bpm / 4;
         beatStep = 0;
         scheduleStep();
@@ -518,8 +501,6 @@
         if (audioContext) audioContext.close();
         audioContext = null;
         activeGroove = null;
-        activeHook = null;
-        delaySend = null;
       }
     }
     soundButton.addEventListener('click', () => setBeat(soundButton.getAttribute('aria-pressed') !== 'true'));
