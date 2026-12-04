@@ -2,295 +2,268 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">
-  <title>Cr8tive Badd</title>
-  <meta name="description" content="Explore Cr8tive Badd sounds, samples, and creative drops.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090712">
+  <meta name="description" content="Enter the world of Cr8tive Badd — content, streaming, gaming, and creative design with a little beautiful chaos.">
+  <title>Cr8tive Badd — Make Some Noise</title>
   <style>
     :root {
-      --ink: #111111;
-      --paper: #f2efe8;
-      --acid: #dfff36;
-      --orange: #ff5c35;
+      color-scheme: dark;
+      --night: #090712;
+      --panel: #151020;
+      --paper: #fff8ff;
+      --pink: #ff28bd;
+      --cyan: #20e9ff;
+      --purple: #9c4dff;
+      --muted: #c9bed2;
+      --line: rgba(255,255,255,.13);
+      --glow: 0 0 30px rgba(255,40,189,.25);
     }
-
     * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
     body {
       margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
+      background: var(--night);
+      color: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-
+    body::before {
+      position: fixed; inset: 0; z-index: -1; content: ""; pointer-events: none;
+      background: radial-gradient(ellipse at 12% 18%, rgba(116,35,190,.22), transparent 34%),
+                  radial-gradient(ellipse at 90% 62%, rgba(0,181,255,.13), transparent 30%);
+    }
     a { color: inherit; }
-
-    header {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 5vw;
-      border-bottom: 3px solid var(--ink);
-      background: var(--paper);
+    .wrap { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(9,7,18,.82); border-bottom: 1px solid var(--line);
     }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 1000; letter-spacing: -.06em; font-size: 1.15rem; }
+    .brand-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; color: var(--night); background: linear-gradient(135deg,var(--pink),var(--cyan)); box-shadow: var(--glow); font-size: 1.2rem; }
+    .brand b { color: var(--pink); }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); }
+    .nav-links a { color: var(--muted); font-size: .88rem; font-weight: 750; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-links .nav-cta { color: var(--night); background: var(--cyan); border-radius: 999px; padding: 10px 17px; }
+    .menu-button { display: none; color: var(--paper); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 9px 12px; font: inherit; }
 
-    .brand {
-      font-size: clamp(1.35rem, 3vw, 2.2rem);
-      font-weight: 900;
-      letter-spacing: -0.07em;
-      text-transform: uppercase;
-    }
+    .hero { display: grid; grid-template-columns: 1fr .94fr; align-items: center; gap: clamp(28px,6vw,78px); min-height: min(760px, calc(100svh - 76px)); padding-block: 72px; }
+    .kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); font-size: .76rem; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 14px var(--pink); }
+    h1 { margin: 18px 0; max-width: 700px; font-size: clamp(3.6rem, 8.5vw, 7.6rem); line-height: .87; letter-spacing: -.09em; text-transform: uppercase; }
+    h1 span { display: block; color: var(--pink); text-shadow: 0 0 28px rgba(255,40,189,.32); }
+    h1 em { color: var(--cyan); font-style: normal; }
+    .hero-copy > p { max-width: 530px; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
+    .button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border: 1px solid transparent; border-radius: 999px; background: linear-gradient(110deg,var(--pink),#b438ff); color: white; font-weight: 900; text-decoration: none; box-shadow: 0 8px 32px rgba(255,40,189,.24); transition: transform .2s ease, box-shadow .2s ease; }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 38px rgba(255,40,189,.38); }
+    .button.secondary { background: rgba(255,255,255,.04); border-color: var(--line); box-shadow: none; }
+    .hero-note { margin-top: 20px; color: #a99db5; font-size: .81rem; }
+    .hero-art { position: relative; isolation: isolate; }
+    .hero-art::before { position: absolute; z-index: -1; inset: 8% -4%; content: ""; border-radius: 45%; background: linear-gradient(135deg,rgba(255,40,189,.45),rgba(32,233,255,.3)); filter: blur(70px); }
+    .hero-art img { display: block; width: 100%; max-height: 630px; object-fit: cover; object-position: center 26%; border: 1px solid rgba(255,255,255,.2); border-radius: 28px; box-shadow: 0 28px 90px rgba(0,0,0,.5), var(--glow); }
+    .sticker { position: absolute; right: -16px; bottom: 26px; padding: 12px 17px; border: 2px solid var(--night); border-radius: 14px; background: var(--cyan); color: var(--night); box-shadow: 5px 5px 0 var(--pink); font-weight: 1000; transform: rotate(4deg); }
 
-    .brand span { color: var(--orange); }
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .ticker-track { width: max-content; padding: 15px 0; color: var(--muted); font-size: .82rem; font-weight: 900; letter-spacing: .15em; animation: ticker 28s linear infinite; }
+    .ticker-track span { margin-inline: 25px; }
+    .ticker-track b { color: var(--pink); }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    section.content { padding-block: 100px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 34px; }
+    .section-head h2 { margin: 9px 0 0; font-size: clamp(2.4rem,5vw,4.4rem); line-height: .95; letter-spacing: -.07em; text-transform: uppercase; }
+    .section-head p { max-width: 390px; margin: 0; color: var(--muted); }
+    .service-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
+    .service { min-height: 230px; padding: 24px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .service:hover { transform: translateY(-6px); border-color: rgba(32,233,255,.5); background: rgba(32,233,255,.055); }
+    .icon { display: grid; place-items: center; width: 51px; height: 51px; border: 1px solid rgba(255,40,189,.25); border-radius: 15px; background: rgba(255,40,189,.1); font-size: 1.55rem; }
+    .service h3 { margin: 23px 0 7px; font-size: 1.16rem; }
+    .service p { margin: 0; color: var(--muted); font-size: .92rem; }
 
-    nav { display: flex; gap: 22px; }
-
-    nav a {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    nav a:hover { text-decoration: underline; }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      min-height: calc(100vh - 82px);
-      border-bottom: 3px solid var(--ink);
-    }
-
-    .hero-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 6vw 5vw 4vw;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      margin: 0 0 24px;
-      padding: 8px 12px;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      background: var(--acid);
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      width: fit-content;
-    }
-
-    h1 {
-      max-width: 760px;
-      margin: 0;
-      font-size: clamp(4.2rem, 10vw, 10rem);
-      line-height: 0.82;
-      letter-spacing: -0.09em;
-      text-transform: uppercase;
-    }
-
-    h1 em {
-      display: block;
-      color: var(--orange);
-      font-family: Georgia, serif;
-      font-weight: 400;
-      text-transform: lowercase;
-      transform: rotate(-4deg);
-    }
-
-    .hero-bottom {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-top: 48px;
-    }
-
-    .hero-bottom p {
-      max-width: 390px;
-      margin: 0;
-      font-size: clamp(1rem, 1.4vw, 1.25rem);
-      line-height: 1.5;
-    }
-
-    .button {
-      flex: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 54px;
-      padding: 0 22px;
-      border: 2px solid var(--ink);
-      border-radius: 999px;
-      background: var(--ink);
-      color: white;
-      font-weight: 900;
-      text-decoration: none;
-      text-transform: uppercase;
-      box-shadow: 5px 5px 0 var(--acid);
-      transition: 150ms ease;
-    }
-
-    .button:hover {
-      transform: translate(3px, 3px);
-      box-shadow: 2px 2px 0 var(--acid);
-    }
-
-    .hero-art {
-      min-height: 620px;
-      border-left: 3px solid var(--ink);
-      overflow: hidden;
-      background: var(--orange);
-    }
-
-    .hero-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .marquee {
-      overflow: hidden;
-      border-bottom: 3px solid var(--ink);
-      background: var(--acid);
-      white-space: nowrap;
-    }
-
-    .marquee div {
-      display: inline-block;
-      padding: 14px 0;
-      font-size: 1rem;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      animation: roll 18s linear infinite;
-    }
-
-    @keyframes roll {
-      to { transform: translateX(-50%); }
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border-bottom: 3px solid var(--ink);
-    }
-
-    .card {
-      position: relative;
-      min-height: 620px;
-      overflow: hidden;
-    }
-
-    .card:nth-child(odd) { border-right: 3px solid var(--ink); }
-
-    .card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 500ms ease;
-    }
-
-    .card:hover img { transform: scale(1.025); }
-
-    .card-label {
-      position: absolute;
-      left: 24px;
-      bottom: 24px;
-      padding: 10px 14px;
-      border: 2px solid var(--ink);
-      background: var(--paper);
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 28px 5vw;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
+    .feature { display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); }
+    .feature-image { min-height: 440px; }
+    .feature-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .feature-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px,5vw,62px); }
+    .feature-copy h2 { margin: 14px 0; font-size: clamp(2.4rem,5vw,4.5rem); line-height: .93; letter-spacing: -.07em; text-transform: uppercase; }
+    .feature-copy h2 span { color: var(--cyan); }
+    .feature-copy p { color: var(--muted); }
+    .feature-copy .button { align-self: flex-start; margin-top: 14px; }
+    .about { display: grid; grid-template-columns: .65fr 1.35fr; gap: 50px; align-items: start; }
+    .about h2 { margin: 8px 0; font-size: clamp(2.5rem,5vw,4.5rem); line-height: .9; letter-spacing: -.08em; text-transform: uppercase; }
+    .about-copy { color: var(--muted); font-size: 1.08rem; }
+    .about-copy strong { color: var(--paper); }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .tag { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--cyan); font-size: .8rem; font-weight: 800; }
+    .contact { position: relative; overflow: hidden; padding: clamp(32px,7vw,78px); border: 1px solid rgba(255,40,189,.3); border-radius: 25px; background: radial-gradient(ellipse at 90% 20%,rgba(32,233,255,.13),transparent 40%), linear-gradient(135deg,rgba(255,40,189,.12),rgba(156,77,255,.1)); text-align: center; }
+    .contact h2 { margin: 10px 0; font-size: clamp(2.6rem,7vw,6rem); line-height: .9; letter-spacing: -.08em; text-transform: uppercase; }
+    .contact h2 span { color: var(--pink); }
+    .contact p { max-width: 570px; margin: 18px auto 25px; color: var(--muted); }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 30px 0; color: #a99db5; font-size: .82rem; }
+    .footer-social { color: var(--cyan); text-decoration: none; font-weight: 800; }
+    .sound-toggle { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 9px; padding: 12px 16px; border: 1px solid rgba(32,233,255,.45); border-radius: 999px; background: rgba(21,16,32,.92); color: var(--paper); box-shadow: 0 8px 30px rgba(0,0,0,.35); font: inherit; font-size: .82rem; font-weight: 850; cursor: pointer; backdrop-filter: blur(10px); }
+    .sound-toggle:hover { border-color: var(--pink); }
+    .sound-icon { color: var(--cyan); font-size: 1rem; }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
     @media (max-width: 850px) {
-      header { min-height: 72px; }
-      nav { gap: 12px; }
-      .hero { grid-template-columns: 1fr; }
-      .hero-copy { min-height: 520px; }
-      .hero-art { border-left: 0; border-top: 3px solid var(--ink); }
-      .gallery { grid-template-columns: 1fr; }
-      .card { min-height: 480px; }
-      .card:nth-child(odd) { border-right: 0; border-bottom: 3px solid var(--ink); }
+      .hero { grid-template-columns: 1fr; padding-block: 55px; }
+      .hero-art { width: min(650px,100%); margin-inline: auto; }
+      .hero-art img { max-height: 680px; }
+      .service-grid { grid-template-columns: repeat(2,1fr); }
+      .feature { grid-template-columns: 1fr; }
+      .feature-image { max-height: 500px; }
+      .about { grid-template-columns: 1fr; gap: 18px; }
     }
-
-    @media (max-width: 520px) {
-      header { padding-inline: 20px; }
-      nav a:first-child { display: none; }
-      .hero-copy { padding: 44px 20px 32px; }
-      .hero-bottom { align-items: start; flex-direction: column; }
-      h1 { font-size: 4.1rem; }
-      .hero-art { min-height: 430px; }
-      .card { min-height: 390px; }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px,1160px); }
+      .nav { min-height: 66px; }
+      .menu-button { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 18px 22px 22px; border-bottom: 1px solid var(--line); background: #100b1a; flex-direction: column; align-items: stretch; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 8px 0; }
+      .nav-links .nav-cta { text-align: center; padding: 11px; }
+      h1 { font-size: clamp(3.4rem,17vw,5.8rem); }
+      .hero { min-height: 0; padding-block: 52px 44px; }
+      .hero-art img { border-radius: 19px; }
+      .sticker { right: -4px; bottom: 15px; font-size: .8rem; }
+      section.content { padding-block: 70px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .service-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .service { min-height: 208px; padding: 17px; }
+      .service h3 { margin-top: 18px; font-size: 1rem; }
+      .service p { font-size: .84rem; }
+      .feature-image { min-height: 290px; }
+      .contact { padding: 38px 20px; }
       footer { flex-direction: column; }
+      .sound-toggle { right: 12px; bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">Cr8tive <span>Badd</span></div>
-    <nav aria-label="Primary navigation">
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Cr8tive Badd home"><span class="brand-mark" aria-hidden="true">✦</span><span>Cr8tive <b>Badd</b></span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">☰ <span class="sr-only">Open menu</span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#what-i-do">What I do</a><a href="#work">Featured</a><a href="#about">About</a><a class="nav-cta" href="#contact">Let's connect ↗</a>
+      </nav>
+    </div>
   </header>
-
-  <main>
-    <section class="hero">
+  <main id="home">
+    <section class="wrap hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div>
-          <p class="eyebrow">Creative sound / visual design</p>
-          <h1>Make it <em>Badd</em></h1>
-        </div>
-        <div class="hero-bottom">
-          <p>Original samples, bold visuals, and a creative pulse made for artists who move differently.</p>
-          <a class="button" href="#work">View the drop</a>
-        </div>
+        <div class="kicker"><span class="live-dot" aria-hidden="true"></span> The creative corner of the internet</div>
+        <h1 id="hero-title">Big vibes.<span><em>Badd</em> ideas.</span></h1>
+        <p>Welcome to my world of content, streaming, gaming, and creative design. Come for the chaos, stay for the creativity. ✨</p>
+        <div class="hero-actions"><a class="button" href="#what-i-do">Explore the vibe <span aria-hidden="true">↓</span></a><a class="button secondary" href="#work">See the visuals ↗</a></div>
+        <div class="hero-note">A little loud. A lot creative. Always 100% me.</div>
       </div>
-      <div class="hero-art" aria-label="Cr8tive Badd featured artwork">
-        <img src="promo%20flyer.jpeg" alt="Cr8tive Badd promotional flyer">
+      <div class="hero-art">
+        <img src="promo%20flyer.jpeg" alt="Cr8tive Badd artwork with a colorful creator, headphones, microphone, and gaming controller">
+        <div class="sticker">✦ DREAM IT. CREATE IT. ✦</div>
       </div>
     </section>
 
-    <div class="marquee" aria-hidden="true">
-      <div>NEW SOUNDS ✦ ORIGINAL PACKS ✦ BOLD ENERGY ✦ NEW SOUNDS ✦ ORIGINAL PACKS ✦ BOLD ENERGY ✦&nbsp;</div>
+    <div class="ticker" aria-label="Content, streaming, gaming, creative design">
+      <div class="ticker-track" aria-hidden="true"><span>✦ <b>CONTENT</b></span><span>✦ STREAMING</span><span>✦ <b>GAMING</b></span><span>✦ CREATIVE DESIGN</span><span>✦ GOOD ENERGY</span><span>✦ <b>CONTENT</b></span><span>✦ STREAMING</span><span>✦ <b>GAMING</b></span><span>✦ CREATIVE DESIGN</span><span>✦ GOOD ENERGY</span></div>
     </div>
 
-    <section class="gallery" id="work" aria-label="Featured work">
-      <article class="card">
-        <img src="sample%20pack.png" alt="Cr8tive Badd sample pack artwork">
-        <div class="card-label">Sample pack</div>
-      </article>
-      <article class="card">
-        <img src="watermark.jpeg" alt="Cr8tive Badd watermark artwork">
-        <div class="card-label">The mark</div>
-      </article>
+    <section class="wrap content" id="what-i-do">
+      <div class="section-head"><div><div class="kicker">The things I love doing</div><h2>Pick your<br>kind of fun.</h2></div><p>Whether you're here to watch, play, or get inspired, there's a little something for everybody.</p></div>
+      <div class="service-grid">
+        <article class="service"><div class="icon" aria-hidden="true">🎬</div><h3>Content</h3><p>Fresh ideas, fun moments, and content made to make you feel something.</p></article>
+        <article class="service"><div class="icon" aria-hidden="true">🎙️</div><h3>Streaming</h3><p>Come hang out live, catch the vibe, and be part of the community.</p></article>
+        <article class="service"><div class="icon" aria-hidden="true">🎮</div><h3>Gaming</h3><p>Good games, big reactions, friendly competition, and plenty of laughs.</p></article>
+        <article class="service"><div class="icon" aria-hidden="true">🎨</div><h3>Creative design</h3><p>Colorful visual ideas with personality, made to stand out from the scroll.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap content" id="work">
+      <div class="feature">
+        <div class="feature-image"><img src="sample%20pack.png" alt="Colorful Cr8tive Badd sample-pack and creator artwork" loading="lazy"></div>
+        <div class="feature-copy"><div class="kicker">Made with imagination ✦</div><h2>Creativity<br>with the <span>volume up.</span></h2><p>Bold colors, playful ideas, and creator energy all in one place. Take a look around, find your favorite, and make yourself at home.</p><a class="button" href="#contact">Come say hey ↗</a></div>
+      </div>
+    </section>
+
+    <section class="wrap content about" id="about">
+      <div><div class="kicker">Hi, I'm Cr8tive Badd</div><h2>Here to<br>make a little<br><span style="color:var(--pink)">noise.</span></h2></div>
+      <div class="about-copy"><p>This space is all about <strong>showing up, having fun, and making things that feel like me.</strong> From gaming and streaming to creative projects, I love bringing people together through the stuff I'm passionate about.</p><p>New here? You're in the right place. Start anywhere, explore at your own pace, and join the community when you're ready. 💜</p><div class="about-tags"><span class="tag">Creative energy</span><span class="tag">Beginner friendly</span><span class="tag">Good vibes only</span></div></div>
+    </section>
+
+    <section class="wrap content" id="contact">
+      <div class="contact"><div class="kicker">Your new favorite corner ✦</div><h2>Join the <span>chaos.</span></h2><p>Want to collaborate, catch a stream, or just say hi? Follow along and be part of the Cr8tive Badd community.</p><a class="button" href="https://www.instagram.com/Cr8tiveBadd/" target="_blank" rel="noopener noreferrer">Follow @Cr8tiveBadd ↗</a></div>
     </section>
   </main>
+  <footer class="wrap"><span>© <span id="year">2026</span> Cr8tive Badd · Made with 💖 and a little chaos.</span><a class="footer-social" href="#home">Back to the top ↑</a></footer>
 
-  <footer id="contact">
-    <span>Cr8tive Badd © 2026</span>
-    <span>Keep creating</span>
-  </footer>
+  <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn on optional bass beat"><span class="sound-icon" aria-hidden="true">♫</span><span class="sound-label">Bass beat: off</span></button>
+  <script>
+    const menuButton = document.querySelector('.menu-button');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      navLinks.classList.toggle('open', open);
+    });
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.querySelector('#year').textContent = new Date().getFullYear();
+
+    // Optional synthesized bass groove; it only starts after the visitor opts in.
+    const soundButton = document.querySelector('.sound-toggle');
+    const soundLabel = document.querySelector('.sound-label');
+    let audioContext = null;
+    let bassOscillator = null;
+    let bassGain = null;
+    let beatTimer = null;
+    let beatStep = 0;
+    function kick() {
+      if (!audioContext) return;
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(115, audioContext.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(42, audioContext.currentTime + 0.16);
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.22, audioContext.currentTime + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.22);
+      osc.connect(gain); gain.connect(audioContext.destination);
+      osc.start(); osc.stop(audioContext.currentTime + 0.23);
+    }
+    function setBeat(isOn) {
+      soundButton.setAttribute('aria-pressed', String(isOn));
+      soundButton.setAttribute('aria-label', isOn ? 'Turn off optional bass beat' : 'Turn on optional bass beat');
+      soundLabel.textContent = isOn ? 'Bass beat: on' : 'Bass beat: off';
+      if (isOn) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        audioContext.resume();
+        bassOscillator = audioContext.createOscillator();
+        bassGain = audioContext.createGain();
+        bassOscillator.type = 'sawtooth';
+        bassOscillator.frequency.value = 55;
+        bassGain.gain.value = 0.035;
+        bassOscillator.connect(bassGain); bassGain.connect(audioContext.destination);
+        bassOscillator.start();
+        beatStep = 0;
+        kick();
+        beatTimer = window.setInterval(() => { if (beatStep++ % 2 === 0) kick(); }, 420);
+      } else {
+        window.clearInterval(beatTimer);
+        if (bassOscillator) { try { bassOscillator.stop(); } catch (_) {} }
+        if (audioContext) audioContext.close();
+        audioContext = null; bassOscillator = null; bassGain = null;
+      }
+    }
+    soundButton.addEventListener('click', () => setBeat(soundButton.getAttribute('aria-pressed') !== 'true'));
+  </script>
 </body>
 </html>
