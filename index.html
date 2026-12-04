@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090712">
-  <meta name="description" content="Enter the world of Cr8tive Badd — content, streaming, gaming, and creative design with a little beautiful chaos.">
+  <meta name="description" content="Enter the world of Cr8tive Badd — content creation, gaming, and creative design with a little beautiful chaos.">
   <title>Cr8tive Badd — Make Some Noise</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +101,6 @@
 
     .hero { display: grid; grid-template-columns: 1fr .94fr; align-items: center; gap: clamp(28px,6vw,78px); min-height: min(760px, calc(100svh - 76px)); padding-block: 72px; }
     .kicker { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); font-size: .76rem; font-weight: 900; letter-spacing: .17em; text-transform: uppercase; }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 14px var(--pink); }
     h1 { margin: 18px 0; max-width: 700px; font-size: clamp(3.6rem, 8.5vw, 7.6rem); line-height: .87; letter-spacing: -.09em; text-transform: uppercase; }
     h1 span { display: block; color: var(--pink); text-shadow: 0 0 28px rgba(255,40,189,.32); }
     h1 em { color: var(--cyan); font-style: normal; }
@@ -125,7 +124,7 @@
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 34px; }
     .section-head h2 { margin: 9px 0 0; font-size: clamp(2.4rem,5vw,4.4rem); line-height: .95; letter-spacing: -.07em; text-transform: uppercase; }
     .section-head p { max-width: 390px; margin: 0; color: var(--muted); }
-    .service-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
     .service { min-height: 230px; padding: 24px; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
     .service:hover { transform: translateY(-6px); border-color: rgba(32,233,255,.5); background: rgba(32,233,255,.055); }
     .icon { display: grid; place-items: center; width: 51px; height: 51px; border: 1px solid rgba(255,40,189,.25); border-radius: 15px; background: rgba(255,40,189,.1); font-size: 1.55rem; }
@@ -169,6 +168,7 @@
       .hero-art { width: min(650px,100%); margin-inline: auto; }
       .hero-art img { max-height: 680px; }
       .service-grid { grid-template-columns: repeat(2,1fr); }
+      .service:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; }
       .feature { grid-template-columns: 1fr; }
       .feature-image { max-height: 500px; }
       .about { grid-template-columns: 1fr; gap: 18px; }
@@ -270,9 +270,9 @@
   <main id="home">
     <section class="wrap hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="kicker"><span class="live-dot" aria-hidden="true"></span> The creative corner of the internet</div>
+        <div class="kicker">The creative corner of the internet</div>
         <h1 id="hero-title">Big vibes.<span><em>Badd</em> ideas.</span></h1>
-        <p>Welcome to my world of content, streaming, gaming, and creative design. Come for the chaos, stay for the creativity. ✨</p>
+        <p>Welcome to my world of content creation, gaming, and creative design. Come for the chaos, stay for the creativity. ✨</p>
         <div class="hero-actions"><a class="button" href="#what-i-do">Explore the vibe <span aria-hidden="true">↓</span></a><a class="button secondary" href="#work">See the visuals ↗</a></div>
         <div class="hero-note">A little loud. A lot creative. Always 100% me.</div>
       </div>
@@ -282,15 +282,14 @@
       </div>
     </section>
 
-    <div class="ticker" aria-label="Content, streaming, gaming, creative design">
-      <div class="ticker-track" aria-hidden="true"><span>✦ <b>CONTENT</b></span><span>✦ STREAMING</span><span>✦ <b>GAMING</b></span><span>✦ CREATIVE DESIGN</span><span>✦ GOOD ENERGY</span><span>✦ <b>CONTENT</b></span><span>✦ STREAMING</span><span>✦ <b>GAMING</b></span><span>✦ CREATIVE DESIGN</span><span>✦ GOOD ENERGY</span></div>
+    <div class="ticker" aria-label="Content creation, gaming, creative design">
+      <div class="ticker-track" aria-hidden="true"><span>✦ <b>CONTENT</b></span><span>✦ CREATOR LIFE</span><span>✦ <b>GAMING</b></span><span>✦ CREATIVE DESIGN</span><span>✦ GOOD ENERGY</span><span>✦ <b>CONTENT</b></span><span>✦ CREATOR LIFE</span><span>✦ <b>GAMING</b></span><span>✦ CREATIVE DESIGN</span><span>✦ GOOD ENERGY</span></div>
     </div>
 
     <section class="wrap content" id="what-i-do">
-      <div class="section-head"><div><div class="kicker">The things I love doing</div><h2>Pick your<br>kind of fun.</h2></div><p>Whether you're here to watch, play, or get inspired, there's a little something for everybody.</p></div>
+      <div class="section-head"><div><div class="kicker">The things I love doing</div><h2>Pick your<br>kind of fun.</h2></div><p>Whether you're here to explore, play, or get inspired, there's a little something for everybody.</p></div>
       <div class="service-grid">
         <article class="service"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="m17 10 4-2v8l-4-2z"/><path d="m7 9 5 3-5 3z"/></svg></div><h3>Content</h3><p>Fresh ideas, fun moments, and content made to make you feel something.</p></article>
-        <article class="service"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></div><h3>Streaming</h3><p>Come hang out live, catch the vibe, and be part of the community.</p></article>
         <article class="service"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8a5 5 0 0 1 4.8 6.5l-1.1 3.3a2.2 2.2 0 0 1-3.7 1l-1.5-1.8H9.5L8 17.8a2.2 2.2 0 0 1-3.7-1l-1.1-3.3A5 5 0 0 1 8 7z"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01"/></svg></div><h3>Gaming</h3><p>Good games, big reactions, friendly competition, and plenty of laughs.</p></article>
         <article class="service"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.2a1.8 1.8 0 0 0 0-3.6h-1a1.8 1.8 0 0 1 0-3.6H14A7 7 0 0 0 12 3z"/><circle cx="7.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="10" cy="7" r=".8" fill="currentColor"/><circle cx="15" cy="7.5" r=".8" fill="currentColor"/></svg></div><h3>Creative design</h3><p>Colorful visual ideas with personality, made to stand out from the scroll.</p></article>
       </div>
@@ -305,11 +304,11 @@
 
     <section class="wrap content about" id="about">
       <div><div class="kicker">Hi, I'm Cr8tive Badd</div><h2>Here to<br>make a little<br><span style="color:var(--pink)">noise.</span></h2></div>
-      <div class="about-copy"><p>This space is all about <strong>showing up, having fun, and making things that feel like me.</strong> From gaming and streaming to creative projects, I love bringing people together through the stuff I'm passionate about.</p><p>New here? You're in the right place. Start anywhere, explore at your own pace, and join the community when you're ready. 💜</p><div class="about-tags"><span class="tag">Creative energy</span><span class="tag">Beginner friendly</span><span class="tag">Good vibes only</span></div></div>
+      <div class="about-copy"><p>This space is all about <strong>showing up, having fun, and making things that feel like me.</strong> From gaming to creative projects, I love bringing people together through the stuff I'm passionate about.</p><p>New here? You're in the right place. Start anywhere, explore at your own pace, and join the community when you're ready. 💜</p><div class="about-tags"><span class="tag">Creative energy</span><span class="tag">Beginner friendly</span><span class="tag">Good vibes only</span></div></div>
     </section>
 
     <section class="wrap content" id="contact">
-      <div class="contact"><div class="kicker">Your new favorite corner ✦</div><h2>Join the <span>chaos.</span></h2><p>Want to collaborate, catch a stream, or just say hi? Follow along and be part of the Cr8tive Badd community.</p><a class="button" href="https://www.instagram.com/cr8tivebadd1/" target="_blank" rel="noopener noreferrer">Follow @cr8tivebadd1 ↗</a></div>
+      <div class="contact"><div class="kicker">Your new favorite corner ✦</div><h2>Join the <span>chaos.</span></h2><p>Want to collaborate on creative projects or just say hi? Follow along and be part of the Cr8tive Badd community.</p><a class="button" href="https://www.instagram.com/cr8tivebadd1/" target="_blank" rel="noopener noreferrer">Follow @cr8tivebadd1 ↗</a></div>
     </section>
   </main>
   <footer class="wrap"><span>© <span id="year">2026</span> Cr8tive Badd · Made with 💖 and a little chaos.</span><a class="footer-social" href="#home">Back to the top ↑</a></footer>
