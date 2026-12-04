@@ -338,12 +338,19 @@
     let beatStep = 0;
     let masterGain = null;
     let activeGroove = null;
+    let activeHook = null;
+    let delaySend = null;
     let sixteenthMs = 0;
     const grooves = [
       { kick: [0, 3, 6, 8, 11, 14], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.2, swing: 0.1 },
       { kick: [0, 5, 8, 10, 14], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.12, swing: 0.06 },
       { kick: [0, 3, 7, 8, 11, 13], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.24, swing: 0.12 },
       { kick: [0, 6, 8, 11, 14], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.16, swing: 0.08 }
+    ];
+    const hooks = [
+      [67, null, 74, null, 77, null, 74, null, 70, null, 67, null, 65, null, 62, null],
+      [67, null, 70, null, 74, null, 77, null, 74, null, 70, null, 62, null, 65, null],
+      [70, null, 74, null, 79, null, 77, null, 74, null, 70, null, 67, null, 74, null]
     ];
     function kick(accent = 1) {
       if (!audioContext) return;
@@ -404,11 +411,33 @@
       source.connect(filter); filter.connect(gain); gain.connect(masterGain);
       source.start();
     }
+    function playHook(note) {
+      if (!audioContext || note === null) return;
+      const now = audioContext.currentTime;
+      const osc = audioContext.createOscillator();
+      const filter = audioContext.createBiquadFilter();
+      const envelope = audioContext.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = 440 * Math.pow(2, (note - 69) / 12);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2400, now);
+      filter.frequency.exponentialRampToValueAtTime(900, now + 0.24);
+      envelope.gain.setValueAtTime(0.0001, now);
+      envelope.gain.exponentialRampToValueAtTime(0.15, now + 0.008);
+      envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+      osc.connect(filter);
+      filter.connect(envelope);
+      envelope.connect(masterGain);
+      envelope.connect(delaySend);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    }
     function playStep() {
       if (activeGroove.kick.includes(beatStep)) kick(beatStep === 0 || beatStep === 8 ? 1 : 0.82);
       if (beatStep === 4 || beatStep === 12) snare();
       if (activeGroove.hats.includes(beatStep)) hat();
       if (beatStep % 2 === 1 && Math.random() < activeGroove.rollChance) hat(0.035);
+      playHook(activeHook[beatStep]);
       beatStep = (beatStep + 1) % 16;
     }
     function scheduleStep() {
@@ -434,7 +463,18 @@
         masterGain.gain.value = 1.18;
         masterGain.connect(limiter);
         limiter.connect(audioContext.destination);
+        delaySend = audioContext.createDelay(0.5);
+        const delayFeedback = audioContext.createGain();
+        const delayMix = audioContext.createGain();
+        delaySend.delayTime.value = 0.22;
+        delayFeedback.gain.value = 0.16;
+        delayMix.gain.value = 0.2;
+        delaySend.connect(delayFeedback);
+        delayFeedback.connect(delaySend);
+        delaySend.connect(delayMix);
+        delayMix.connect(limiter);
         activeGroove = grooves[Math.floor(Math.random() * grooves.length)];
+        activeHook = hooks[Math.floor(Math.random() * hooks.length)];
         const bpm = 88 + Math.floor(Math.random() * 13);
         sixteenthMs = 60000 / bpm / 4;
         beatStep = 0;
@@ -444,6 +484,8 @@
         if (audioContext) audioContext.close();
         audioContext = null;
         activeGroove = null;
+        activeHook = null;
+        delaySend = null;
       }
     }
     soundButton.addEventListener('click', () => setBeat(soundButton.getAttribute('aria-pressed') !== 'true'));
