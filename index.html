@@ -34,7 +34,7 @@
       position: fixed; inset: -10%; z-index: -2; content: ""; pointer-events: none;
       background: radial-gradient(ellipse at 12% 18%, rgba(116,35,190,.22), transparent 34%),
                   radial-gradient(ellipse at 90% 62%, rgba(0,181,255,.13), transparent 30%);
-      animation: glow-drift 26s ease-in-out infinite alternate;
+      animation: glow-drift 15s ease-in-out infinite alternate;
     }
     body::after {
       position: fixed; inset: 0; z-index: -1; content: ""; pointer-events: none;
@@ -46,10 +46,17 @@
         radial-gradient(circle at 91% 83%, rgba(156,77,255,.5) 0 1.5px, transparent 2.5px),
         radial-gradient(circle at 34% 88%, rgba(32,233,255,.32) 0 1px, transparent 2px);
       background-size: 290px 310px, 370px 390px, 430px 420px, 510px 470px, 330px 360px;
-      animation: sparkle-drift 38s linear infinite alternate;
+      animation: sparkle-drift 24s ease-in-out infinite alternate;
     }
-    @keyframes glow-drift { to { transform: translate3d(2%,1%,0) scale(1.06); } }
-    @keyframes sparkle-drift { to { background-position: 70px -45px, -55px 80px, 45px 65px, -80px -30px, 60px -70px; } }
+    @keyframes glow-drift {
+      0% { transform: translate3d(-1.5%,-1%,0) scale(1); opacity: .78; filter: hue-rotate(-8deg); }
+      50% { transform: translate3d(1%,1.5%,0) scale(1.04); opacity: 1; }
+      100% { transform: translate3d(2.5%,-.5%,0) scale(1.08); opacity: .86; filter: hue-rotate(12deg); }
+    }
+    @keyframes sparkle-drift {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; opacity: .32; transform: translate3d(0,0,0); }
+      100% { background-position: 100px -65px, -75px 105px, 70px 95px, -110px -45px, 85px -90px; opacity: .68; transform: translate3d(0,-8px,0); }
+    }
     a { color: inherit; }
     .wrap { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
     .topbar {
@@ -323,12 +330,12 @@
         audioContext.resume();
         masterGain = audioContext.createGain();
         const limiter = audioContext.createDynamicsCompressor();
-        limiter.threshold.value = -8;
+        limiter.threshold.value = -10;
         limiter.knee.value = 5;
-        limiter.ratio.value = 8;
+        limiter.ratio.value = 10;
         limiter.attack.value = 0.003;
         limiter.release.value = 0.2;
-        masterGain.gain.value = 0.95;
+        masterGain.gain.value = 1.18;
         masterGain.connect(limiter);
         limiter.connect(audioContext.destination);
         beatStep = 0;
