@@ -24,16 +24,32 @@
     body {
       margin: 0;
       background: var(--night);
+      isolation: isolate;
       color: var(--paper);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.55;
       overflow-x: hidden;
     }
     body::before {
-      position: fixed; inset: 0; z-index: -1; content: ""; pointer-events: none;
+      position: fixed; inset: -10%; z-index: -2; content: ""; pointer-events: none;
       background: radial-gradient(ellipse at 12% 18%, rgba(116,35,190,.22), transparent 34%),
                   radial-gradient(ellipse at 90% 62%, rgba(0,181,255,.13), transparent 30%);
+      animation: glow-drift 26s ease-in-out infinite alternate;
     }
+    body::after {
+      position: fixed; inset: 0; z-index: -1; content: ""; pointer-events: none;
+      opacity: .48;
+      background:
+        radial-gradient(circle at 12% 31%, rgba(255,40,189,.32) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 18%, rgba(32,233,255,.42) 0 1px, transparent 2px),
+        radial-gradient(circle at 62% 72%, rgba(255,248,255,.32) 0 1px, transparent 2px),
+        radial-gradient(circle at 91% 83%, rgba(156,77,255,.5) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 34% 88%, rgba(32,233,255,.32) 0 1px, transparent 2px);
+      background-size: 290px 310px, 370px 390px, 430px 420px, 510px 470px, 330px 360px;
+      animation: sparkle-drift 38s linear infinite alternate;
+    }
+    @keyframes glow-drift { to { transform: translate3d(2%,1%,0) scale(1.06); } }
+    @keyframes sparkle-drift { to { background-position: 70px -45px, -55px 80px, 45px 65px, -80px -30px, 60px -70px; } }
     a { color: inherit; }
     .wrap { width: min(1160px, calc(100% - 44px)); margin-inline: auto; }
     .topbar {
@@ -306,8 +322,15 @@
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
         audioContext.resume();
         masterGain = audioContext.createGain();
-        masterGain.gain.value = 0.82;
-        masterGain.connect(audioContext.destination);
+        const limiter = audioContext.createDynamicsCompressor();
+        limiter.threshold.value = -8;
+        limiter.knee.value = 5;
+        limiter.ratio.value = 8;
+        limiter.attack.value = 0.003;
+        limiter.release.value = 0.2;
+        masterGain.gain.value = 0.95;
+        masterGain.connect(limiter);
+        limiter.connect(audioContext.destination);
         beatStep = 0;
         scheduleStep();
       } else {
