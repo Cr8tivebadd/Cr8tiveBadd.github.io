@@ -342,10 +342,10 @@
     let delaySend = null;
     let sixteenthMs = 0;
     const grooves = [
-      { kick: [0, 3, 6, 8, 11, 14], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.2, swing: 0.1 },
-      { kick: [0, 5, 8, 10, 14], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.12, swing: 0.06 },
-      { kick: [0, 3, 7, 8, 11, 13], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.24, swing: 0.12 },
-      { kick: [0, 6, 8, 11, 14], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.16, swing: 0.08 }
+      { kick: [0, 3, 6, 8, 11, 14], bass: [31, null, null, 34, null, null, 38, null, 31, null, null, 34, null, null, 38, null], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.2, swing: 0.1 },
+      { kick: [0, 5, 8, 10, 14], bass: [31, null, null, null, 38, null, 34, null, 31, null, 38, null, null, null, 34, null], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.12, swing: 0.06 },
+      { kick: [0, 3, 7, 8, 11, 13], bass: [31, null, null, 38, null, 34, null, null, 31, null, null, 38, null, 34, null, null], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.24, swing: 0.12 },
+      { kick: [0, 6, 8, 11, 14], bass: [31, null, 34, null, null, null, 38, null, 31, null, null, 34, null, null, 38, null], hats: [0, 2, 4, 6, 8, 10, 12, 14], rollChance: 0.16, swing: 0.08 }
     ];
     const hooks = [
       [67, null, 74, null, 77, null, 74, null, 70, null, 67, null, 65, null, 62, null],
@@ -376,6 +376,39 @@
       sub.connect(subGain); subGain.connect(masterGain);
       osc.start(); osc.stop(audioContext.currentTime + 1.3);
       sub.start(); sub.stop(audioContext.currentTime + 0.94);
+    }
+    function bass808(note, accent = 1) {
+      if (!audioContext) return;
+      const now = audioContext.currentTime;
+      const frequency = 440 * Math.pow(2, (note - 69) / 12);
+      const sub = audioContext.createOscillator();
+      const harmonics = audioContext.createOscillator();
+      const subEnvelope = audioContext.createGain();
+      const harmonicFilter = audioContext.createBiquadFilter();
+      const harmonicEnvelope = audioContext.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(frequency * 1.25, now);
+      sub.frequency.exponentialRampToValueAtTime(frequency, now + 0.055);
+      harmonics.type = 'triangle';
+      harmonics.frequency.setValueAtTime(frequency * 2, now);
+      harmonicFilter.type = 'lowpass';
+      harmonicFilter.frequency.value = 220;
+      subEnvelope.gain.setValueAtTime(0.0001, now);
+      subEnvelope.gain.exponentialRampToValueAtTime(0.46 * accent, now + 0.018);
+      subEnvelope.gain.exponentialRampToValueAtTime(0.28 * accent, now + 0.2);
+      subEnvelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.78);
+      harmonicEnvelope.gain.setValueAtTime(0.0001, now);
+      harmonicEnvelope.gain.exponentialRampToValueAtTime(0.12 * accent, now + 0.016);
+      harmonicEnvelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+      sub.connect(subEnvelope);
+      subEnvelope.connect(masterGain);
+      harmonics.connect(harmonicFilter);
+      harmonicFilter.connect(harmonicEnvelope);
+      harmonicEnvelope.connect(masterGain);
+      sub.start(now);
+      harmonics.start(now);
+      sub.stop(now + 0.8);
+      harmonics.stop(now + 0.5);
     }
     function hat(level = 0.065) {
       if (!audioContext) return;
@@ -434,6 +467,7 @@
     }
     function playStep() {
       if (activeGroove.kick.includes(beatStep)) kick(beatStep === 0 || beatStep === 8 ? 1 : 0.82);
+      if (activeGroove.bass[beatStep] !== null) bass808(activeGroove.bass[beatStep], beatStep === 0 || beatStep === 8 ? 1 : 0.82);
       if (beatStep === 4 || beatStep === 12) snare();
       if (activeGroove.hats.includes(beatStep)) hat();
       if (beatStep % 2 === 1 && Math.random() < activeGroove.rollChance) hat(0.035);
