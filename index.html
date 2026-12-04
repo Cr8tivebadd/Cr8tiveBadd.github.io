@@ -225,18 +225,21 @@
     let audioContext = null;
     let beatTimer = null;
     let beatStep = 0;
+    let masterGain = null;
     function kick(accent = 1) {
       if (!audioContext) return;
       const osc = audioContext.createOscillator();
       const gain = audioContext.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(125, audioContext.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(38, audioContext.currentTime + 0.32);
+      osc.frequency.setValueAtTime(150, audioContext.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(48, audioContext.currentTime + 0.055);
+      osc.frequency.exponentialRampToValueAtTime(36, audioContext.currentTime + 0.65);
       gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.28 * accent, audioContext.currentTime + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.38);
-      osc.connect(gain); gain.connect(audioContext.destination);
-      osc.start(); osc.stop(audioContext.currentTime + 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.62 * accent, audioContext.currentTime + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.32 * accent, audioContext.currentTime + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.72);
+      osc.connect(gain); gain.connect(masterGain);
+      osc.start(); osc.stop(audioContext.currentTime + 0.74);
     }
     function hat() {
       if (!audioContext) return;
@@ -250,9 +253,9 @@
       source.buffer = buffer;
       filter.type = 'highpass';
       filter.frequency.value = 6000;
-      gain.gain.setValueAtTime(0.07, audioContext.currentTime);
+      gain.gain.setValueAtTime(0.105, audioContext.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + length);
-      source.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+      source.connect(filter); filter.connect(gain); gain.connect(masterGain);
       source.start();
     }
     function snare() {
@@ -267,17 +270,46 @@
       source.buffer = buffer;
       filter.type = 'bandpass';
       filter.frequency.value = 1800;
-      gain.gain.setValueAtTime(0.13, audioContext.currentTime);
+      gain.gain.setValueAtTime(0.18, audioContext.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + length);
-      source.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+      source.connect(filter); filter.connect(gain); gain.connect(masterGain);
       source.start();
     }
+    function clap() {
+      if (!audioContext) return;
+      for (let burst = 0; burst < 3; burst++) {
+        const length = 0.09;
+        const buffer = audioContext.createBuffer(1, audioContext.sampleRate * length, audioContext.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+        const source = audioContext.createBufferSource();
+        const filter = audioContext.createBiquadFilter();
+        const gain = audioContext.createGain();
+        source.buffer = buffer;
+        filter.type = 'bandpass';
+        filter.frequency.value = 1450;
+        filter.Q.value = 0.7;
+        gain.gain.setValueAtTime(0.0001, audioContext.currentTime + burst * 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.19, audioContext.currentTime + burst * 0.018 + 0.002);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + burst * 0.018 + length);
+        source.connect(filter); filter.connect(gain); gain.connect(masterGain);
+        source.start(audioContext.currentTime + burst * 0.018);
+      }
+    }
     function playStep() {
-      const pattern = [0, 3, 6, 7, 8, 11, 12, 15];
-      if (pattern.includes(beatStep)) kick(pattern.includes(beatStep) && beatStep === 0 ? 1 : 0.72);
-      if (beatStep % 4 === 2) snare();
+      const bassPattern = [0, 3, 6, 7, 10, 12, 14];
+      if (bassPattern.includes(beatStep)) kick(beatStep === 0 ? 1 : beatStep === 12 ? 0.88 : 0.72);
+      if (beatStep === 4 || beatStep === 12) clap();
+      if (beatStep === 8) snare();
+      if (beatStep === 15) snare();
       hat();
+      if (beatStep % 2 === 1) hat();
       beatStep = (beatStep + 1) % 16;
+    }
+    function scheduleStep() {
+      playStep();
+      const swungDelay = beatStep % 2 === 1 ? 188 : 125;
+      beatTimer = window.setTimeout(scheduleStep, swungDelay);
     }
     function setBeat(isOn) {
       soundButton.setAttribute('aria-pressed', String(isOn));
@@ -286,11 +318,13 @@
       if (isOn) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
         audioContext.resume();
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = 0.82;
+        masterGain.connect(audioContext.destination);
         beatStep = 0;
-        playStep();
-        beatTimer = window.setInterval(playStep, 125);
+        scheduleStep();
       } else {
-        window.clearInterval(beatTimer);
+        window.clearTimeout(beatTimer);
         if (audioContext) audioContext.close();
         audioContext = null;
       }
