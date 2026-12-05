@@ -150,6 +150,10 @@
     .contact h2 { margin: 10px 0; font-size: clamp(2.6rem,7vw,6rem); line-height: .9; letter-spacing: -.08em; text-transform: uppercase; }
     .contact h2 span { color: var(--pink); }
     .contact p { max-width: 570px; margin: 18px auto 25px; color: var(--muted); }
+    .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+    .social-link { min-height: 48px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid rgba(32,233,255,.35); border-radius: 999px; background: rgba(9,7,18,.48); color: var(--paper); font-size: .9rem; font-weight: 800; text-decoration: none; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .social-link:hover { transform: translateY(-3px); border-color: var(--pink); background: rgba(255,40,189,.1); }
+    .social-link svg { width: 20px; height: 20px; flex: none; color: var(--cyan); }
     h1, .section-head h2, .feature-copy h2, .about h2, .contact h2, .service h3, .brand > span:last-child, .sticker {
       font-family: "Rubik Spray Paint", Impact, "Arial Black", sans-serif;
       font-weight: 400;
@@ -308,7 +312,33 @@
     </section>
 
     <section class="wrap content" id="contact">
-      <div class="contact"><div class="kicker">Your new favorite corner ✦</div><h2>Join the <span>chaos.</span></h2><p>Want to collaborate on creative projects or just say hi? Follow along and be part of the Cr8tive Badd community.</p><a class="button" href="https://www.instagram.com/cr8tivebadd1/" target="_blank" rel="noopener noreferrer">Follow @cr8tivebadd1 ↗</a></div>
+      <div class="contact">
+        <div class="kicker">Your new favorite corner ✦</div>
+        <h2>Join the <span>chaos.</span></h2>
+        <p>Want to collaborate on creative projects or just say hi? Follow along and be part of the Cr8tive Badd community.</p>
+        <nav class="social-links" aria-label="Social media">
+          <a class="social-link" href="https://www.instagram.com/cr8tivebadd1/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a class="social-link" href="https://www.youtube.com/@Cr8tiveBadD" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6z"/></svg>
+            <span>YouTube</span>
+          </a>
+          <a class="social-link" href="https://www.facebook.com/Cr8tiveBadD/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.7 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.5-.1-1.4-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.6V10H7v3h3v8z"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a class="social-link" href="https://x.com/Cr8tiveBadD" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.4l7.2-8.3L1.8 2h6.4l4.4 6.9zM17.8 19.8h1.7L7.2 4.1H5.4z"/></svg>
+            <span>X</span>
+          </a>
+          <a class="social-link" href="https://discord.gg/KYd7bkFYgF" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5a15 15 0 0 1 10 0 13 13 0 0 1 3 10 14 14 0 0 1-4 2l-1-1.5M9 17l-1 1.5a14 14 0 0 1-4-2 13 13 0 0 1 3-10"/><path d="M8.5 14a1.2 1.2 0 1 0 0-2.4M15.5 14a1.2 1.2 0 1 0 0-2.4"/></svg>
+            <span>Discord</span>
+          </a>
+        </nav>
+      </div>
     </section>
   </main>
   <footer class="wrap"><span>© <span id="year">2026</span> Cr8tive Badd · Made with 💖 and a little chaos.</span><a class="footer-social" href="#home">Back to the top ↑</a></footer>
